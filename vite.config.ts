@@ -16,7 +16,9 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     ,
-    mode !== "development" && Boolean(process.env.VERCEL) && prerender({
+    mode !== "development" &&
+!process.env.VERCEL &&
+prerender({
       routes: [
         "/",
         "/projects",
