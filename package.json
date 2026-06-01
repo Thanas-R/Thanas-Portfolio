@@ -5,16 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "predev": "bunx tsx scripts/generate-sitemap.ts",
-    "prebuild": "bunx tsx scripts/generate-sitemap.ts",
     "build": "vite build",
-    "build:dev": "vite build --mode development",
-    "build:local": "vite build",
-    "build:seo": "vite build",
-    "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "prerender": "node scripts/prerender.mjs",
+    "build:seo": "vite build && npm run prerender"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -93,9 +87,11 @@
     "eslint": "^9.32.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
+    "fs-extra": "^11.3.5",
     "globals": "^15.15.0",
     "jsdom": "^20.0.3",
     "postcss": "^8.5.6",
+    "puppeteer": "^25.1.0",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
