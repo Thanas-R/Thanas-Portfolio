@@ -15,7 +15,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    ,
     mode !== "development" &&
     !process.env.VERCEL &&
 
@@ -25,7 +24,8 @@ prerender({
         "/projects",
         "/blogs",
         "/resume",
-        ...projectIds.map((id) => `/projects/${id}`)],
+        ...projectIds.map((id) => `/projects/${id}`),
+      ],
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {
         renderAfterTime: 2500,
@@ -39,7 +39,8 @@ prerender({
         // Strip noscript fallback now that real prerendered markup is in place
         rendered.html = rendered.html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
       },
-    })].filter(Boolean),
+    }),
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
