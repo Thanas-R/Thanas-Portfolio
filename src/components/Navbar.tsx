@@ -1,10 +1,59 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useMemo, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from 'next-themes';
 import { Command } from 'lucide-react';
 import TextRoll from '@/components/TextRoll';
 import { cn } from '@/lib/utils';
+
+/* A surface we can safely paint behind the notch: fully opaque, and not one
+   of the layers that sit above the page (fade, nav, first-paint loader). */
+const isClearColor = (color: string) => {
+  if (!color || color === 'transparent') return true;
+  const match = color.match(/^rgba?\((.*)\)$/);
+  if (!match) return false;
+  const parts = match[1].split(/[,\s/]+/).filter(Boolean);
+  return parts.length >= 4 && Number(parts[3]) < 0.98;
+};
+
+/* Safari only reliably accepts a hex theme-color, so normalise the sampled
+   rgb() value before handing it to the status-bar meta. */
+const toHexColor = (color: string) => {
+  const match = color.match(/^rgba?\((.*)\)$/);
+  if (!match) return color.startsWith('#') ? color : null;
+  const [r, g, b] = match[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+  if (![r, g, b].every(Number.isFinite)) return null;
+  const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+  return `#${hex(r)}${hex(g)}${hex(b)}`;
+};
+
+/* Reads the colour actually painted behind the top edge, so the fade and the
+   phone's status bar can follow whatever page is on screen: the plain theme
+   background, the blogs paper, or a project's own palette (e.g. ViRDIS green). */
+const readTopSurface = (): string | null => {
+  if (typeof document === 'undefined') return null;
+  try {
+    const stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), 6);
+    for (const node of stack) {
+      if (!(node instanceof Element)) continue;
+      /* Never sample the layers we paint ourselves, or the page can get stuck
+         on the previous page's colour. */
+      if (
+        node === document.documentElement ||
+        node === document.body ||
+        node.closest('.nav-top-fade') ||
+        node.closest('[data-nav-chrome]') ||
+        node.closest('[data-app-loader]')
+      ) continue;
+      const bg = getComputedStyle(node).backgroundColor;
+      if (!isClearColor(bg)) return bg;
+    }
+    const token = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+    return token ? `hsl(${token})` : null;
+  } catch {
+    return null;
+  }
+};
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -112,6 +161,59 @@ const Navbar = ({ forceDark = false, forceLight = false, hideThemeToggle: hideTh
 
   const isDark = mounted && resolvedTheme === 'dark';
 
+  /* Keep the fade and the notch/status-bar colour on the page's own surface. */
+  const [topSurface, setTopSurface] = useState<string | null>(null);
+
+  useLayoutEffect(() => {
+    let frame = 0;
+    let themeSettle = 0;
+    const settleTimers: number[] = [];
+
+    const measure = () => {
+      const color = readTopSurface();
+      if (!color) return;
+      setTopSurface(color);
+      /* The canvas behind the notch/overscroll must match too, not only the
+         theme background — otherwise a green page shows a black bar above it.
+         Keep this on <html> only: writing it onto <body> pollutes the next
+         sample and makes the fade stick to the old page's colour. */
+      document.documentElement.style.backgroundColor = color;
+      const hex = toHexColor(color);
+      if (hex) {
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', hex);
+      }
+    };
+
+    /* Measure before the first paint so the top edge never flashes the theme
+       colour on a page with its own palette. */
+    measure();
+    frame = window.requestAnimationFrame(measure);
+    settleTimers.push(window.setTimeout(measure, 650));
+    settleTimers.push(window.setTimeout(measure, 1100));
+    settleTimers.push(window.setTimeout(measure, 2600));
+    window.addEventListener('resize', measure);
+
+    /* next-themes flips the class on <html>; re-read once the new background
+       is actually painted so the top edge never waits for a reload. */
+    const themeObserver = new MutationObserver(() => {
+      window.requestAnimationFrame(measure);
+      window.clearTimeout(themeSettle);
+      themeSettle = window.setTimeout(measure, 600);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(themeSettle);
+      settleTimers.forEach(id => window.clearTimeout(id));
+      window.removeEventListener('resize', measure);
+      themeObserver.disconnect();
+    };
+  }, [location.pathname, resolvedTheme, forceDark, forceLight]);
+
   const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
   const hideThemeToggle = hideThemeToggleProp !== undefined ? hideThemeToggleProp : (forceDark || forceLight);
 
@@ -169,10 +271,23 @@ const liquidGlassStyle = useMemo(() => {
 
   return (
     <>
-      {/* Fixed wrapper */}
+      {/* Soft top edge behind the floating bar: content dissolves as it
+          reaches the top of the viewport instead of clipping at the bar. */}
       <div
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-[cubic-bezier(.4,0,.2,1)]',
+          'nav-top-fade',
+          forceDark && 'nav-top-fade--dark',
+          forceLight && 'nav-top-fade--light'
+        )}
+        style={topSurface ? ({ '--page-fade-color': topSurface } as CSSProperties) : undefined}
+        aria-hidden="true"
+      />
+
+      {/* Fixed wrapper */}
+      <div
+        data-nav-chrome
+        className={cn(
+          'fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]',
           isScrolled ? 'px-4 md:px-8 pt-3' : 'px-0 pt-0'
         )}
       >
@@ -180,7 +295,7 @@ const liquidGlassStyle = useMemo(() => {
         <nav
           style={liquidGlassStyle}
           className={cn(
-            'hidden md:flex w-full max-w-5xl mx-auto items-center justify-between transition-all duration-300 ease-[cubic-bezier(.4,0,.2,1)]',
+            'hidden md:flex w-full max-w-5xl mx-auto items-center justify-between transition-all duration-300 [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]',
             isScrolled
               ? 'border rounded-2xl px-5 h-[52px]'
               : 'bg-transparent border border-transparent rounded-none px-6 md:px-12 h-16'
@@ -232,7 +347,7 @@ const liquidGlassStyle = useMemo(() => {
         <motion.div
           style={mobileLiquidGlassStyle}
           className={cn(
-            'md:hidden flex flex-col overflow-hidden transition-all duration-300 ease-[cubic-bezier(.4,0,.2,1)]',
+            'md:hidden flex flex-col overflow-hidden transition-all duration-300 [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]',
             isScrolled && !mobileOpen
               ? 'border rounded-2xl mx-auto max-w-[95%]'
               : isScrolled && mobileOpen

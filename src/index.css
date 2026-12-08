@@ -1,29 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=League+Gothic&family=Averia+Serif+Libre:wght@300;400;700&family=Caveat:wght@400;500;600;700&family=Fredoka:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=Capriola&family=Caesar+Dressing&family=Chelsea+Market&display=swap');
 
-/* Local display fonts */
-@font-face {
-  font-family: 'Blocky';
-  src: url('/Blocky-nRx8M.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Tanker';
-  src: url('/tanker_regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MightySouly';
-  src: url('/MightySouly-lxggD.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Newspaper article reader typography (colors follow currentColor) */
 .newspaper-md h1,
 .newspaper-md h2,
@@ -225,6 +201,8 @@
 
   html {
     font-size: 81%;
+    /* Paints the canvas behind the notch and overscroll in the active theme. */
+    background-color: hsl(var(--background));
   }
 
   @media (min-width: 1024px) {
@@ -584,4 +562,104 @@ html[data-darkscroll='true']::-webkit-scrollbar-thumb:hover {
 .turtle-page {
   background-image: radial-gradient(circle, hsl(var(--foreground) / 0.07) 0.75px, transparent 0.75px);
   background-size: 14px 14px;
+}
+
+/* ========================================================
+   Skeleton loading system
+   Fast, layout-shaped shimmering placeholders used on first
+   paint and between client-side routes.
+   ======================================================== */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: hsl(var(--foreground) / 0.055);
+  background-image: linear-gradient(
+    100deg,
+    transparent 24%,
+    hsl(var(--foreground) / 0.06) 40%,
+    hsl(var(--foreground) / 0.11) 50%,
+    hsl(var(--foreground) / 0.06) 60%,
+    transparent 76%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .skeleton-block {
+  background-color: hsl(var(--foreground) / 0.075);
+  background-image: linear-gradient(
+    100deg,
+    transparent 24%,
+    hsl(var(--foreground) / 0.08) 40%,
+    hsl(var(--foreground) / 0.15) 50%,
+    hsl(var(--foreground) / 0.08) 60%,
+    transparent 76%
+  );
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}
+
+/* Phones only: a crisp fade where content meets the very top edge.
+   Desktop keeps no top overlay at all. The gradient carries the falloff, so
+   the fill can simply inherit each page's background colour. */
+.nav-top-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+  background: var(--page-fade-color, hsl(var(--background)));
+}
+
+.nav-top-fade--dark {
+  --page-fade-color: #0d0d0d;
+}
+
+.nav-top-fade--light {
+  --page-fade-color: #fcfcfd;
+}
+
+@media (max-width: 767px) {
+  .nav-top-fade {
+    display: block;
+    height: calc(env(safe-area-inset-top, 0px) + 96px);
+    background: linear-gradient(
+      180deg,
+      color-mix(
+          in srgb,
+          var(--page-fade-color, hsl(var(--background))) 96%,
+          transparent
+        )
+        0%,
+      color-mix(
+          in srgb,
+          var(--page-fade-color, hsl(var(--background))) 60%,
+          transparent
+        )
+        34%,
+      color-mix(
+          in srgb,
+          var(--page-fade-color, hsl(var(--background))) 22%,
+          transparent
+        )
+        72%,
+      transparent 100%
+    );
+  }
 }

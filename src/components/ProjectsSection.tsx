@@ -45,7 +45,7 @@ export const projects: Project[] = [
     imageSrc: projectNautilus,
     tags: ['React', 'Canvas', 'GNNs', 'Encoders', 'Vector Search', 'Graph'],
     detailTags: ['GNNs', 'Sub-GNNs', 'Encoders'],
-    live: 'http://nautilus.thanas.dev/',
+    live: 'https://nautilus.thanas5-rd.workers.dev/',
     github: 'https://github.com/Thanas-R/Nautilus',
   },
   {

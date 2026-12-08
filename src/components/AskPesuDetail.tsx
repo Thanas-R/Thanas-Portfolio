@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { ExternalLink, ArrowLeft, ArrowRight, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/hooks/use-theme';
@@ -217,7 +218,16 @@ const AskPesuDetail = ({ project, prevProject, nextProject }: Props) => {
   );
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: theme.pageBg, color: theme.text }}>
+    <div
+      className="min-h-screen"
+      style={
+        {
+          backgroundColor: theme.pageBg,
+          color: theme.text,
+          '--page-fade-color': theme.pageBg,
+        } as CSSProperties
+      }
+    >
       <Navbar />
       <div className="max-w-4xl mx-auto px-6 pt-12 pb-24">
         {/* Back */}

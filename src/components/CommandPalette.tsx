@@ -79,6 +79,7 @@ const CommandPalette = () => {
       { id: 'projects', label: 'Projects', section: 'Navigate', icon: FolderOpen, shortcut: 'P', action: () => go('/projects') },
       { id: 'blogs', label: 'Blogs', section: 'Navigate', icon: Newspaper, shortcut: 'B', action: () => go('/blogs') },
       { id: 'resume', label: 'Resume', section: 'Navigate', icon: FileText, shortcut: 'R', action: () => go('/resume') },
+      { id: 'cv', label: 'Open CV (PDF)', section: 'Navigate', icon: FileText, shortcut: 'V', action: () => go('/cv') },
       { id: 'contact', label: 'Contact', section: 'Navigate', icon: Mail, shortcut: 'C', action: () => go('/#contact') },
       { id: 'turtle', label: 'Siri (Turtle)', section: 'Navigate', icon: Heart, shortcut: 'T', action: () => go('/turtle') },
       // Theme

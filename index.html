@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fcfcfd" />
 
 <script>
   (function () {
@@ -15,19 +17,25 @@
       } else {
         document.documentElement.classList.remove('dark');
       }
+
+      /* Keep the phone's status-bar / notch area in step with the theme. */
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      var paint = function (dark) {
+        if (themeColor) themeColor.setAttribute('content', dark ? '#0d0d0d' : '#fcfcfd');
+      };
+      paint(isDark);
+      new MutationObserver(function () {
+        paint(document.documentElement.classList.contains('dark'));
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     } catch (e) {}
   })();
 </script>
-
-
-<link rel="preload" href="/loading-sprite.webp" as="image" type="image/webp" fetchpriority="high" />
-
+  <link rel="preload" href="/loading-sprite.webp" as="image" type="image/webp" fetchpriority="high" />
 
   <!-- Primary Meta -->
   <title>Thanas R</title>
-  <meta name="description" content="Developer, Freelancer & OSS contributer. Building cool stuff <3">
+  <meta name="description" content="Software developer & PES University student going deep into open source, while learning ML engineering and freelancing. Building cool stuff <3">
   <meta name="author" content="Thanas R" />
-  <meta name="theme-color" content="#E2E2E2" />
   <meta name="publisher" content="Thanas R" />
   <meta name="application-name" content="Thanas R" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -37,7 +45,7 @@
   <meta name="msapplication-tooltip" content="Thanas R" />
 
   <!-- Alternate names for search -->
-  <meta name="keywords" content="Thanas R, Thanas, Thanas Ramesh, software developer, UI UX designer, web developer, data analyst, aspiring ML engineer, Bengaluru developer, thanasos, thanos, thanas-ramesh, thanasramesh, thanasr, thanas-r,Thanass PES University, PESU Innovation Lab, QSG Technologies, askBookie, PESU-Forge, PESU MINECRAFT, PESU-MC, Smart-chef, spheal, askPESU, Nautilus, Odin Tree, Virdis, ThanasOS, portfolio, projects, blogs, resume" />
+  <meta name="keywords" content="Thanas R, Thanas, Thanas Ramesh, software developer, ML engineer, machine learning engineer, freelancer, open source contributor, full stack developer, UI UX designer, web developer, data analyst, aspiring ML engineer, Bengaluru developer, thanasos, thanos, thanas-ramesh, thanasramesh, thanasr, thanas-r,Thanass PES University, PESU Innovation Lab, QSG Technologies, askBookie, PESU-Forge, PESU MINECRAFT, PESU-MC, Smart-chef, spheal, askPESU, Nautilus, Odin Tree, Virdis, ThanasOS, portfolio, projects, blogs, resume" />
 
   <!-- Favicons -->
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -53,16 +61,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thanas.dev/" />
   <meta property="og:site_name" content="Thanas R" />
-  <meta property="og:image" content="https://thanas.dev/profile.png">
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
+  <meta property="og:image" content="https://thanas.dev/postcard.webp">
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary" />
-  
-  
-  <meta name="twitter:image" content="https://thanas.dev/profile.png?v=2">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://thanas.dev/postcard.webp">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,6 +78,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Droid+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@400;700&family=Capriola&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link
   href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap"
   rel="stylesheet"
@@ -85,9 +93,9 @@
     "alternateName": ["Thanas", "Thanas Ramesh", "DarkSpacePirate", "thanas.dev", "Thanas-r", "dark-vecto", "thanas007", "Thanas-Ramesh","DSP","thanasr"],
     "url": "https://thanas.dev/",
     "image": "https://thanas.dev/profile.png",
-    "description": "A curious developer & student who enjoys building things, solving problems and exploring new tech. Full stack, AI/ML, and open source."
-    "jobTitle": ["Software Developer", "UI/UX Designer", "Web Developer", "Data Analyst"],
-    "knowsAbout": ["Software Development", "ML research", "UI/UX Designer", "Web Development", "Data Analysis", "Machine Learning", "Frontend Development", "Full-stack Development", "AI/ML"],
+    "description": "A curious developer & student who enjoys building things, solving problems and exploring new tech. Currently going deep into open source, while learning more about ML engineering and freelancing.",
+    "jobTitle": "Software Developer, ML Engineer, Freelancer, Open Source Contributor, Data Analyst, Full Stack Developer",
+    "knowsAbout": ["Open Source", "Open Source Contribution", "Software Development", "Machine Learning Engineering", "Machine Learning", "ML Research", "Full Stack Development", "Frontend Development", "Web Development", "Data Analysis", "Freelancing", "UI/UX Design", "AI/ML"],
     "homeLocation": {
       "@type": "Place",
       "address": {
@@ -152,7 +160,7 @@
     "name": "Thanas R",
     "alternateName": ["Thanas", "Thanas Ramesh", "DarkSpacePirate", "thanas.dev", "Thanas-r", "dark-vecto", "thanas007", "Thanas-Ramesh","DSP","thanasr"],
     "url": "https://thanas.dev/",
-    "description": "Developer, Freelancer & OSS contributer. Building cool stuff <3",
+    "description": "Software developer, freelancer & open source contributor. Currently learning ML engineering and going deep into open source.",
     "publisher": {
       "@type": "Person",
       "name": "Thanas R",
@@ -237,16 +245,16 @@
   </script>
   <meta property="og:title" content="Thanas R">
   <meta name="twitter:title" content="Thanas R">
-  <meta property="og:description" content="Developer, Freelancer & OSS contributer. Building cool stuff <3">
-  <meta name="twitter:description" content="Developer, Freelancer & OSS contributer. Building cool stuff <3">
+  <meta property="og:description" content="Software developer, freelancer & open source contributor. Currently learning ML engineering and going deep into open source.">
+  <meta name="twitter:description" content="Software developer, freelancer & open source contributor. Currently learning ML engineering and going deep into open source.">
 </head>
 
 <body>
 <div id="root"></div>
   <noscript>
     <header>
-      <h1>Thanas R - Software Developer, UI/UX Designer, Web Developer & Data Analyst</h1>
-      <p><strong>Thanas R</strong> (also known as <em>Thanas</em> or <em>Thanas Ramesh</em>) is a Bengaluru-based software developer, UI/UX designer, web developer and data analyst, and an aspiring ML engineer. Student at <strong>PES University</strong>, intern at <strong>PESU Innovation Lab</strong> and <strong>QSG Technologies</strong>. Official portfolio at <a href="https://thanas.dev/">thanas.dev</a>. Connect on <a href="https://www.linkedin.com/in/thanasr/" rel="me noopener">LinkedIn</a>.</p>
+      <h1>Thanas R - Software Developer, ML Engineer, Full Stack Developer, Freelancer & Open Source Contributor</h1>
+      <p><strong>Thanas R</strong> (also known as <em>Thanas</em> or <em>Thanas Ramesh</em>) is a Bengaluru-based software developer, ML engineer, full stack developer, data analyst and open source contributor. Student at <strong>PES University</strong>, intern at <strong>PESU Innovation Lab</strong> and <strong>QSG Technologies</strong>. Currently learning more about ML engineering and freelancing while going deep into open source. Official portfolio at <a href="https://thanas.dev/">thanas.dev</a>. Connect on <a href="https://www.linkedin.com/in/thanasr/" rel="me noopener">LinkedIn</a>.</p>
       <nav aria-label="Primary">
         <a href="/">Home</a> ·
         <a href="/projects">Projects by Thanas R</a> ·
@@ -258,7 +266,7 @@
     <main>
       <section>
         <h2>About Thanas R</h2>
-        <p>Thanas R (Thanas Ramesh) is a Bengaluru-based software developer, UI/UX designer, web developer and data analyst, aspiring to become an ML engineer. He is a student at <strong>PES University</strong>, Bengaluru, and is currently interning at <strong>PESU Innovation Lab</strong> and <strong>QSG Technologies</strong>. He works across software engineering, AI/ML, full-stack and web development, data analysis, and UI/UX design, building production apps, research projects, and open-source tools.</p>
+        <p>Thanas R (Thanas Ramesh) is a Bengaluru-based software developer, ML engineer, full stack developer, data analyst and open source contributor. He is a student at <strong>PES University</strong>, Bengaluru, and is currently interning at <strong>PESU Innovation Lab</strong> and <strong>QSG Technologies</strong>. He works across software engineering, AI/ML, full-stack and web development, data analysis, and UI/UX design, building production apps, research projects, and open-source tools. He is currently learning more about ML engineering and freelancing, with a strong focus on open source.</p>
       </section>
       <section>
         <h2>Experience</h2>
@@ -301,7 +309,7 @@
           <li><a href="https://thanas.medium.com/" rel="me noopener">Medium - thanas.medium.com</a></li>
           <li><a href="https://discord.com/users/677174403859087378" rel="me noopener">Discord - @darkspacepirate</a></li>
           <li><a href="mailto:thanas5.rd@gmail.com">Email - thanas5.rd@gmail.com</a></li>
-          <li><a href="https://huggingface.co/Thanas-R" rel="me noopener">Hugginface - Thanas-R</a></li>
+          <li><a href="https://huggingface.co/Thanas-R" rel="me noopener">Hugging Face - Thanas-R</a></li>
           <li><a href="https://in.pinterest.com/thanas007/" rel="me noopener">Pinterest- Thanas007</a></li>
 
 

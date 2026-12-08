@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import "./lib/entry-route";
 import App from "./App.tsx";
 import "./index.css";
 import { ThemeProvider } from "next-themes";

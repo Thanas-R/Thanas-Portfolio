@@ -187,7 +187,7 @@ const VirdisDetail = ({ project, prevProject, nextProject }: VirdisDetailProps) 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: pageBg }}>
       <div
-        className="absolute inset-0 transition-opacity duration-[900ms] ease-out"
+        className="absolute inset-0 transition-opacity [transition-duration:900ms] ease-out"
         style={{ opacity: bgIn ? 1 : 0 }}
       >
         <TopoLinesBackground stroke="rgba(74, 140, 111, 0.35)" className="z-0" />

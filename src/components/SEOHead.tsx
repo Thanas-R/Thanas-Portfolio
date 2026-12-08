@@ -13,6 +13,7 @@ interface SEOHeadProps {
 
 const SITE_URL = 'https://thanas.dev';
 const PROFILE_IMG = `${SITE_URL}/profile.png`;
+const POSTCARD_IMG = `${SITE_URL}/postcard.webp`;
 const SAME_AS = [
         "https://www.linkedin.com/in/thanasr/",
         "https://github.com/Thanas-R",
@@ -33,9 +34,22 @@ const buildJsonLd = (title: string, description: string, url: string, type: stri
     "alternateName": ["Thanas", "Thanas Ramesh", "DarkSpacePirate", "thanas.dev", "Thanas-r", "dark-vecto", "thanas007", "Thanas-Ramesh","DSP","thanasr"],
     url: SITE_URL,
     image: PROFILE_IMG,
-    jobTitle: 'Developer',
-    description: 'Developer & creative problem-solver. Building thoughtful digital experiences with code.',
-    knowsAbout: ['Frontend Development', 'AI/ML', 'UI/UX Design', 'Full-stack Development'],
+    jobTitle: 'Software Developer, ML Engineer, Freelancer, Open Source Contributor, Data Analyst, Full Stack Developer',
+    description: 'Software developer & PES University student going deep into open source, while learning ML engineering and freelancing.',
+    knowsAbout: [
+      'Open Source',
+      'Open Source Contribution',
+      'Software Development',
+      'Machine Learning Engineering',
+      'Machine Learning',
+      'Full Stack Development',
+      'Frontend Development',
+      'Web Development',
+      'Data Analysis',
+      'Freelancing',
+      'UI/UX Design',
+      'AI/ML'
+    ],
     alumniOf: { '@type': 'EducationalOrganization', name: 'PES University' },
     sameAs: SAME_AS
   };
@@ -56,7 +70,7 @@ const buildJsonLd = (title: string, description: string, url: string, type: stri
     name: 'Thanas R',
     "alternateName": ["Thanas", "Thanas Ramesh", "DarkSpacePirate", "thanas.dev", "Thanas-r", "dark-vecto", "thanas007", "Thanas-Ramesh","DSP","thanasr"],
     url: SITE_URL,
-    description: 'Portfolio of Thanas R - developer & creative problem solver.',
+    description: 'Portfolio of Thanas R - software developer, ML engineer & open source contributor.',
     publisher: { '@type': 'Person', name: 'Thanas R', url: SITE_URL, image: PROFILE_IMG, sameAs: SAME_AS }
   };
   const webpage = {
@@ -97,10 +111,10 @@ const SEOHead = ({ title, description, path = '/', type = 'website', image, extr
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:url"]', url);
     setMeta('meta[property="og:type"]', type);
-    setMeta('meta[property="og:image"]', image ?? PROFILE_IMG);
+    setMeta('meta[property="og:image"]', image ?? POSTCARD_IMG);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
-    setMeta('meta[name="twitter:image"]', image ?? PROFILE_IMG);
+    setMeta('meta[name="twitter:image"]', image ?? POSTCARD_IMG);
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

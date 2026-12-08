@@ -36,7 +36,7 @@ const ResumePage = () => {
         </h1>
         <div className="flex items-center gap-2">
           <a
-            href={resumePath}
+            href="/cv"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-lg border border-foreground/20 text-foreground text-sm font-semibold hover:bg-foreground hover:text-background transition-all duration-300"
