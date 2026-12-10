@@ -13,7 +13,6 @@ interface SEOHeadProps {
 
 const SITE_URL = 'https://thanas.dev';
 const PROFILE_IMG = `${SITE_URL}/profile.png`;
-const POSTCARD_IMG = `${SITE_URL}/postcard.webp`;
 const SAME_AS = [
         "https://www.linkedin.com/in/thanasr/",
         "https://github.com/Thanas-R",
@@ -111,10 +110,10 @@ const SEOHead = ({ title, description, path = '/', type = 'website', image, extr
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:url"]', url);
     setMeta('meta[property="og:type"]', type);
-    setMeta('meta[property="og:image"]', image ?? POSTCARD_IMG);
+    setMeta('meta[property="og:image"]', image ?? PROFILE_IMG);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
-    setMeta('meta[name="twitter:image"]', image ?? POSTCARD_IMG);
+    setMeta('meta[name="twitter:image"]', image ?? PROFILE_IMG);
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
