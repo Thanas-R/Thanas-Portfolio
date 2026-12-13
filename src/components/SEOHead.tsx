@@ -17,11 +17,11 @@ const SAME_AS = [
         "https://www.linkedin.com/in/thanasr/",
         "https://github.com/Thanas-R",
         "https://thanas.medium.com/",
+        "https://x.com/darkspacepirate",
         "https://huggingface.co/Thanas-R",
         "https://in.pinterest.com/thanas007/",
         "https://www.instagram.com/thanas007/",
-        "https://www.reddit.com/user/DarkSpacePirate007/",
-        "https://x.com/thanas007"
+        "https://www.reddit.com/user/DarkSpacePirate007/"
 ];
 const JSONLD_ID_PREFIX = 'seo-jsonld-';
 

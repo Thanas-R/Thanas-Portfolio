@@ -64,7 +64,7 @@ const { isDark } = useTheme();
               </div>
 
 
-              <div className="relative sketch-frame overflow-hidden aspect-[16/10] bg-muted">
+              <div className="emboss-raised relative sketch-frame overflow-hidden aspect-[16/10] bg-muted">
                 <AnimatePresence mode="popLayout">
                   <motion.img
                     key={previewImage}
@@ -86,7 +86,7 @@ const { isDark } = useTheme();
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2, delay: 0.05 }}
                   >
-                    <p className="text-white font-semibold text-lg leading-tight font-['Space_Grotesk']">
+                    <p className="text-white font-semibold text-lg leading-tight">
                       {activeProject.title}
                     </p>
                   </motion.div>
@@ -99,7 +99,7 @@ const { isDark } = useTheme();
           <div className="flex-1 md:min-w-0 md:-mt-4 md:flex md:flex-col md:self-start">
             {/* Mobile header */}
             <div className="md:hidden mb-8">
-              <h1 className="text-4xl font-black text-foreground uppercase font-['Space_Grotesk']">
+              <h1 className="text-4xl font-black text-foreground uppercase">
                 Projects <span className="text-muted-foreground/30 font-mono text-2xl">{projects.length}</span>
               </h1>
               <p className="sketch-note text-xl mt-1 -rotate-1 origin-left">alot of them are shown here</p>
@@ -134,7 +134,7 @@ const { isDark } = useTheme();
                         </span>
 
                         <div className="min-w-0 flex-1">
-                          <p className="text-xl md:text-2xl font-bold text-foreground group-hover:translate-x-1.5 transition-transform duration-200 font-['Space_Grotesk'] whitespace-normal leading-tight">
+                          <p className="text-xl md:text-2xl font-bold text-foreground group-hover:translate-x-1.5 transition-transform duration-200 whitespace-normal leading-tight">
                             {project.title}
                           </p>
                         </div>
@@ -158,7 +158,7 @@ const { isDark } = useTheme();
                     {/* Mobile preview image */}
                     <div className="md:hidden pb-4">
                       <Link to={`/projects/${project.id}`}>
-                        <div className="rounded-xl overflow-hidden border border-dashed border-foreground/30 aspect-[16/10]">
+                        <div className="emboss-raised rounded-xl overflow-hidden border border-dashed border-foreground/30 aspect-[16/10]">
                           <img
                             src={project.imageSrc}
                             alt={project.title}

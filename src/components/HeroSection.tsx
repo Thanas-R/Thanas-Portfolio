@@ -3,7 +3,7 @@
   import { useLanyard } from 'react-use-lanyard';
   import avatar from '@/assets/avatar.webp';
   import { TbBrandGithubFilled } from "react-icons/tb";
-  import { SiMedium } from "react-icons/si";
+  import { BsTwitterX } from "react-icons/bs";
   import { useIsMobile } from '@/hooks/use-mobile';
 
   const USER_ID = '677174403859087378';
@@ -75,10 +75,10 @@
   },
 
     {
-      label: 'Medium',
-      href: 'https://medium.com/@thanas',
-      tooltip: '@thanas',
-      icon: <SiMedium className="w-7 h-7" />
+      label: 'X',
+      href: 'https://x.com/darkspacepirate',
+      tooltip: 'darkspacepirate',
+      icon: <BsTwitterX className="w-6 h-6" />
     },
 
   {
@@ -114,7 +114,7 @@
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0, 1] }}>
 
-            <h1 className="relative -left-2 top-0 flex items-baseline whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-8xl font-bold text-foreground leading-[1.08] tracking-normal font-['Space grotek']">
+            <h1 className="relative -left-2 top-0 flex items-baseline whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-8xl font-bold text-foreground leading-[1.08] tracking-normal">
               <span>Thanas</span>
               <span className="relative inline-block">
                 <span className="sr-only"> </span>
@@ -144,10 +144,8 @@
               <br />
               Building cool stuff and figuring things out as I go
             </p>
-  <div className="mt-8 flex items-center gap-5">
-    {socials
-  .filter((s) => !(isMobile && s.label === 'Medium'))
-  .map((s) => {
+  <div className="mt-8 flex flex-wrap items-center gap-5 max-sm:gap-4">
+    {socials.map((s) => {
       return (
         <div key={s.label} className="relative group">
           {isMobile ? (

@@ -430,7 +430,10 @@ const liquidGlassStyle = useMemo(() => {
                   <button
                     onClick={() => {
                       setMobileOpen(false);
-                      setTimeout(() => window.dispatchEvent(new Event('open-command-palette')), 100);
+                      setTimeout(
+                        () => window.dispatchEvent(new Event('open-command-palette')),
+                        100,
+                      );
                     }}
                     className={cn(
                       'w-full flex items-center gap-3 py-4 px-4 rounded-xl text-lg font-semibold transition-colors font-[Inter,sans-serif]',

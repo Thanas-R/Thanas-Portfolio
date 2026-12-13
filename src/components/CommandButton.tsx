@@ -8,7 +8,9 @@ const CommandButton = () => {
 
   return (
     <button
-      onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+      onClick={() => {
+        window.dispatchEvent(new Event('open-command-palette'));
+      }}
       aria-label="Open command palette"
       className="fixed bottom-6 right-6 z-[70] flex items-center justify-center w-12 h-12 rounded-xl border border-border bg-card/80 backdrop-blur-lg shadow-lg hover:bg-muted/80 transition-colors duration-200 cursor-pointer group"
     >

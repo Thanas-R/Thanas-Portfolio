@@ -139,6 +139,17 @@
     --gradient-card-bg: #F8F8F9;
     --gradient-card-border: #E6E6EA;
 
+    /* Embossed surfaces: highlight on the top-left, shadow on the bottom-right. */
+    --emboss-raised:
+      inset 0 1px 0 hsl(0 0% 100% / 0.8),
+      inset 0 -1px 0 hsl(var(--foreground) / 0.05),
+      0 8px 18px -6px hsl(var(--foreground) / 0.18),
+      0 2px 6px -2px hsl(var(--foreground) / 0.1);
+    --emboss-inset:
+      inset 2px 2px 5px hsl(var(--foreground) / 0.055),
+      inset -2px -2px 5px hsl(0 0% 100% / 0.75),
+      0 1px 0 hsl(0 0% 100% / 0.45);
+
     --sidebar-background: 240 20% 99%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -182,6 +193,16 @@
     --glow-color: 0 0% 100%;
     --gradient-card-bg: #151515;
     --gradient-card-border: #262626;
+
+    --emboss-raised:
+      inset 0 1px 0 hsl(0 0% 100% / 0.07),
+      inset 0 -1px 0 hsl(0 0% 0% / 0.55),
+      0 10px 22px -8px hsl(0 0% 0% / 0.7),
+      0 2px 8px -3px hsl(0 0% 0% / 0.6);
+    --emboss-inset:
+      inset 2px 2px 6px hsl(0 0% 0% / 0.38),
+      inset -2px -2px 6px hsl(0 0% 100% / 0.025),
+      0 1px 0 hsl(0 0% 100% / 0.02);
 
     --sidebar-background: 0 0% 2%;
     --sidebar-foreground: 0 0% 96%;
@@ -229,7 +250,53 @@
   font-family: "Varela Round", sans-serif;
 }
 
+/* ========================================================
+   Embossed surfaces
+   ======================================================== */
+.emboss-raised {
+  box-shadow: var(--emboss-raised);
+}
 
+.emboss-inset {
+  box-shadow: var(--emboss-inset);
+}
+
+/* Command palette — Nautilus glass panel. Light/dark tokens mirror the
+   Nautilus glass surface (near-opaque fill, soft border, soft shadow). */
+.command-glass {
+  --card: 0 0% 100%;
+  --foreground: 210 12% 12%;
+  --muted: 210 12% 93%;
+  --muted-foreground: 210 8% 38%;
+  --border: 210 10% 86%;
+  background: hsla(210, 20%, 99%, 0.98);
+  border: 1px solid hsl(210 10% 92%);
+  border-radius: 15px;
+  box-shadow:
+    0 2px 6px hsla(210, 20%, 20%, 0.04),
+    0 8px 24px hsla(210, 20%, 20%, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark .command-glass {
+  --card: 0 0% 11%;
+  --foreground: 0 0% 96%;
+  --muted: 0 0% 19%;
+  --muted-foreground: 0 0% 62%;
+  --border: 0 0% 22%;
+  background: hsla(0, 0%, 11%, 0.98);
+  border-color: hsl(0 0% 22%);
+  box-shadow:
+    0 4px 16px hsla(0, 0%, 0%, 0.4),
+    0 16px 48px hsla(0, 0%, 0%, 0.35);
+}
+
+/* The command list intentionally uses the site-wide scrollbar styling (see
+   the global ::-webkit-scrollbar rules below) instead of a palette-specific
+   bar, so it matches the rest of the page. */
 
 /* ========================================================
    Ultra-thin (3px) Translucent Floating Scrollbar

@@ -100,9 +100,9 @@ const ContactSection = () => {
                 placeholder="Name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-5 py-4 rounded-xl 
+                className="emboss-inset w-full px-5 py-4 rounded-xl 
                 bg-secondary/50 
-                border border-border
+                border border-border/70
                 text-foreground text-lg font-medium dark:font-semibold 
                 placeholder:text-muted-foreground/70 placeholder:font-medium 
                 focus:outline-none focus:ring-1 focus:ring-ring"
@@ -135,9 +135,9 @@ const ContactSection = () => {
                 placeholder="Email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-5 py-4 rounded-xl 
+                className="emboss-inset w-full px-5 py-4 rounded-xl 
                 bg-secondary/50 dark:bg-secondary/30 
-                border border-border dark:border-border
+                border border-border/70 dark:border-border/70
                 text-foreground text-lg font-medium dark:font-semibold 
                 placeholder:text-muted-foreground/70 placeholder:font-medium 
                 focus:outline-none focus:ring-1 focus:ring-ring"
@@ -149,9 +149,9 @@ const ContactSection = () => {
               placeholder="Message"
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full px-5 py-5 rounded-xl 
+              className="emboss-inset w-full px-5 py-5 rounded-xl 
               bg-secondary/50 dark:bg-secondary/30 
-              border border-border dark:border-border
+              border border-border/70 dark:border-border/70
               text-foreground text-lg font-medium dark:font-semibold 
               placeholder:text-muted-foreground/70 placeholder:font-medium 
               focus:outline-none focus:ring-1 focus:ring-ring 

@@ -29,6 +29,8 @@ export interface Project {
   detailTags?: string[];
   live?: string;
   github?: string;
+  /** Explicit site icon when the site doesn't expose one at /favicon.ico */
+  favicon?: string;
 }
 
 /**
@@ -44,8 +46,8 @@ export const projects: Project[] = [
       'Nautilus replaces linear chat with a node-based knowledge interface built on neural networking. Each prompt becomes a concept Card, vectorised through bi-encoders for retrieval and re-ranked by a cross-encoder to surface the most relevant links across multiple databases. Work in progress.',
     imageSrc: projectNautilus,
     tags: ['React', 'Canvas', 'GNNs', 'Encoders', 'Vector Search', 'Graph'],
-    detailTags: ['GNNs', 'Sub-GNNs', 'Encoders'],
-    live: 'https://nautilus.thanas5-rd.workers.dev/',
+    detailTags: ['Vectors', 'Canvas'],
+    live: 'https://nautiluss.pages.dev/',
     github: 'https://github.com/Thanas-R/Nautilus',
   },
   {
@@ -71,6 +73,8 @@ export const projects: Project[] = [
     detailTags: ['Planner', 'Gemini'],
     live: 'https://spheal-worldwide.vercel.app/',
     github: 'https://github.com/Thanas-R/Spheal',
+    favicon:
+      'https://storage.googleapis.com/gpt-engineer-file-uploads/fzIEEhxBFJWwkVmm2dkqxSf3sFT2/uploads/1770134933998-spheal-256x256.png',
   },
   {
     id: 'pesu-mc',
@@ -95,6 +99,8 @@ export const projects: Project[] = [
     detailTags: ['RAG', 'TypeScript'],
     live: 'https://ask-bookie.vercel.app',
     github: 'https://github.com/dotpmm/askbookie-frontend',
+    favicon:
+      'https://storage.googleapis.com/gpt-engineer-file-uploads/6yvsIaWL9JejSKiKG5bQSW2P9ao1/uploads/1766751197389-android-chrome-192x192.png',
   },
   {
     id: 'contour-flow',
@@ -118,6 +124,8 @@ export const projects: Project[] = [
     detailTags: ['Python', 'Vector'],
     live: 'https://smart-chef-pesu.vercel.app/',
     github: 'https://github.com/Thanas-R/Smart-Chef',
+    favicon:
+      'https://storage.googleapis.com/gpt-engineer-file-uploads/SosXie4XFjaxFcd36RJMrhSbBfH2/uploads/1764221586798-unnamed-removebg-preview.png',
   },
   {
     id: 'thanas-os',
@@ -271,7 +279,7 @@ const ProjectsSection = () => {
                   className="block group"
                   aria-label={`View ${project.title} project`}
                 >
-                  <div className="rounded-2xl overflow-hidden bg-card border border-foreground/10 shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="emboss-raised rounded-2xl overflow-hidden bg-card border border-foreground/10 transition-all duration-300">
   <div className="aspect-[16/10] overflow-hidden">
     <img
       src={project.imageSrc}
@@ -314,7 +322,7 @@ const ProjectsSection = () => {
                       className="block group"
                       aria-label={`View ${project.title} project`}
                     >
-                      <div className="rounded-2xl overflow-hidden bg-card border border-foreground/10 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.03]">
+                      <div className="emboss-raised rounded-2xl overflow-hidden bg-card border border-foreground/10 transition-all duration-300 hover:scale-[1.03]">
                         <div className="aspect-[16/10] overflow-hidden">
                           <img
                             src={project.imageSrc}

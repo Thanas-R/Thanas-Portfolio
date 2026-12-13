@@ -18,7 +18,7 @@ export const projectsMeta: ProjectMeta[] = [
     title: 'Nautilus',
     description: 'Neural-network style knowledge graph that links ideas across databases.',
     tags: ['React', 'Canvas', 'GNNs', 'Encoders', 'Vector Search', 'Graph'],
-    live: 'https://nautilus.thanas5-rd.workers.dev/',
+    live: 'https://nautiluss.pages.dev/',
     github: 'https://github.com/Thanas-R/Nautilus',
   },
   {

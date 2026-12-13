@@ -23,6 +23,36 @@ const BlogsPage = lazy(() => import("./pages/BlogsPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const TurtlePage = lazy(() => import("./pages/TurtlePage"));
 
+/* Warm the route chunks after first paint. Otherwise every client-side
+   navigation suspends on a cold chunk and the full-screen fish flashes. */
+const routePreloaders: Array<() => Promise<unknown>> = [
+  () => import("./pages/Index"),
+  () => import("./pages/ProjectsPage"),
+  () => import("./pages/ProjectDetailPage"),
+  () => import("./pages/ResumePage"),
+  () => import("./pages/BlogsPage"),
+  () => import("./pages/TurtlePage"),
+];
+let routesPrefetched = false;
+const prefetchRoutes = () => {
+  if (routesPrefetched) return;
+  routesPrefetched = true;
+  routePreloaders.forEach((load) => {
+    void load().catch(() => undefined);
+  });
+};
+
+/* The branded first-paint loader belongs to the first load of a tab, not to
+   every refresh and not to client-side navigation. */
+const FIRST_PAINT_KEY = 'thanas:first-paint-done';
+const firstPaintAlreadySeen = () => {
+  try {
+    return sessionStorage.getItem(FIRST_PAINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 /* Any wrong URL lands on the room, and the room owns /404. */
 const NotFoundRedirect = () => {
   const location = useLocation();
@@ -35,21 +65,32 @@ const queryClient = new QueryClient();
    fish up until the room artwork is actually painted, so nothing pops in
    after the animation is gone. */
 const FirstPaintLoader = () => {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => !firstPaintAlreadySeen());
   const { pathname } = useLocation();
   const isRoom = pathname === '/404';
 
   useEffect(() => {
+    if (!visible) return;
+
     let cancelled = false;
     let fadeTimer = 0;
     const started = performance.now();
+
+    const finish = () => {
+      try {
+        sessionStorage.setItem(FIRST_PAINT_KEY, '1');
+      } catch {
+        /* Private mode: fall back to the in-memory flag for this mount. */
+      }
+      setVisible(false);
+    };
 
     const fadeOut = () => {
       if (cancelled) return;
       window.clearTimeout(fadeTimer);
       const wait = Math.max(0, 750 - (performance.now() - started));
       fadeTimer = window.setTimeout(() => {
-        if (!cancelled) setVisible(false);
+        if (!cancelled) finish();
       }, wait);
     };
 
@@ -97,7 +138,7 @@ const FirstPaintLoader = () => {
       window.clearTimeout(fadeTimer);
       window.removeEventListener(ROOM_READY_EVENT, onRoomReady);
     };
-  }, [isRoom]);
+  }, [isRoom, visible]);
 
   return (
     <AnimatePresence>
@@ -119,12 +160,10 @@ const FirstPaintLoader = () => {
   );
 };
 
-/* Route-level fish fallback. The first paint uses the full-screen fish. */
-const RouteFallback = () => (
-  <div className="flex min-h-[100dvh] w-full items-center justify-center bg-background">
-    <FishLoader size={144} />
-  </div>
-);
+/* Client-side route fallback stays invisible: routes are preloaded after the
+   first paint, so a navigation should never slap the full-screen fish on top
+   of the page again. The 404 room keeps its own dark fallback below. */
+const RouteFallback = () => null;
 
 /* The room gets its own dark fish fallback so client-side visits stay in theme. */
 const RoomFallback = () => (
@@ -232,6 +271,31 @@ const AnimatedRoutes = () => {
   );
 };
 
+/* Pull every route chunk in after first paint (or as soon as the visitor
+   reaches for an internal link), so navigation never shows the fish fallback. */
+const RoutePrefetcher = () => {
+  useEffect(() => {
+    const timer = window.setTimeout(prefetchRoutes, 1000);
+
+    const onPointerOver = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>('a[href]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') ?? '';
+      if (href.startsWith('/') && !href.startsWith('//')) prefetchRoutes();
+    };
+
+    window.addEventListener('pointerover', onPointerOver, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerover', onPointerOver);
+    };
+  }, []);
+
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -241,6 +305,7 @@ const App = () => (
       <Analytics />
       <BrowserRouter>
         <FirstPaintLoader />
+        <RoutePrefetcher />
         <HashScrollHandler />
         <CommandPalette />
         <CommandButton />
